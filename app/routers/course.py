@@ -1,5 +1,3 @@
-"""课程路由，对应 Java 版的 CourseController"""
-
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
@@ -8,6 +6,7 @@ from app.common.response import ok
 from app.database import get_db
 from app.schemas.course import CourseCreate, CourseUpdate
 from app.services import course_service
+
 
 router = APIRouter(
     prefix="/courses",
@@ -20,7 +19,8 @@ def list_courses(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """获取课程列表"""
+    """查詢所有課程"""
+
     courses = course_service.list_courses(db)
 
     data = [
@@ -42,18 +42,16 @@ def get_course(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """获取单个课程"""
+    """查詢單一課程"""
 
     course = course_service.get_course(db, course_id)
 
-    data = {
+    return ok({
         "id": course.id,
         "name": course.name,
         "credit": course.credit,
         "teacher_id": course.teacher_id,
-    }
-
-    return ok(data)
+    })
 
 
 @router.post("")
@@ -62,7 +60,7 @@ def create_course(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """创建课程"""
+    """新增課程"""
 
     course = course_service.create_course(db, body)
 
@@ -81,7 +79,7 @@ def update_course(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """修改课程"""
+    """修改課程"""
 
     course = course_service.update_course(
         db,
@@ -103,7 +101,7 @@ def delete_course(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """删除课程"""
+    """刪除課程"""
 
     course_service.delete_course(db, course_id)
 
