@@ -26,3 +26,15 @@ def create_teacher(
     """新增老师"""
     teacher_service.save_teacher(db, body)
     return ok("新增老师成功")
+
+
+@router.delete("/{teacher_id}")
+def delete_course(
+        teacher_id: int,
+        db: Session = Depends(get_db)
+):
+    """刪除老师"""
+
+    teacher_service.remove_teacher(db, teacher_id)
+
+    return ok(None)
