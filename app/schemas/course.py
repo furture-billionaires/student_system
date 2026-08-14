@@ -4,49 +4,23 @@ from pydantic import BaseModel, Field
 
 
 class CourseCreate(BaseModel):
-    """创建课程请求体"""
+    """新增課程"""
 
-    name: str = Field(
-        ...,
-        min_length=1,
-        description="课程名称"
-    )
-
-    credit: Decimal = Field(
-        ...,
-        gt=0,
-        description="课程学分"
-    )
-
-    teacher_id: int = Field(
-        ...,
-        description="教师 ID"
-    )
+    name: str = Field(..., min_length=1, description="課程名稱")
+    credit: Decimal = Field(..., gt=0, description="學分")
+    teacher_id: int = Field(..., description="教師 ID")
 
 
 class CourseUpdate(BaseModel):
-    """修改课程请求体"""
+    """修改課程"""
 
-    name: str | None = Field(
-        default=None,
-        min_length=1,
-        description="课程名称"
-    )
-
-    credit: Decimal | None = Field(
-        default=None,
-        gt=0,
-        description="课程学分"
-    )
-
-    teacher_id: int | None = Field(
-        default=None,
-        description="教师 ID"
-    )
+    name: str | None = Field(None, min_length=1, description="課程名稱")
+    credit: Decimal | None = Field(None, gt=0, description="學分")
+    teacher_id: int | None = Field(None, description="教師 ID")
 
 
 class CourseOut(BaseModel):
-    """课程响应"""
+    """課程資料"""
 
     id: int
     name: str
