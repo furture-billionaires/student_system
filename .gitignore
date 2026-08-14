@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# 环境与密钥：绝不提交
+.env
+
+# 上传的文件
+uploads/
