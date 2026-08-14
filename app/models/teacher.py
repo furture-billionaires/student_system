@@ -7,7 +7,7 @@ from app.database import Base
 
 
 class Teacher(Base):
-    """用户表 ORM 模型，对应 schema.sql 中的 teacher"""
+    """老师表 ORM 模型，对应 schema.sql 中的 teacher"""
 
     __tablename__ = "teacher"
 
