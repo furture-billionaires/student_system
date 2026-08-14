@@ -8,7 +8,7 @@ class CourseCreate(BaseModel):
 
     name: str = Field(..., min_length=1, description="課程名稱")
     credit: Decimal = Field(..., gt=0, description="學分")
-    teacher_id: int = Field(..., description="教師 ID")
+    teacherId: int = Field(..., description="教師 ID")
 
 
 class CourseUpdate(BaseModel):
@@ -16,7 +16,7 @@ class CourseUpdate(BaseModel):
 
     name: str | None = Field(None, min_length=1, description="課程名稱")
     credit: Decimal | None = Field(None, gt=0, description="學分")
-    teacher_id: int | None = Field(None, description="教師 ID")
+    teacherId: int | None = Field(None, description="教師 ID")
 
 
 class CourseOut(BaseModel):
@@ -25,4 +25,4 @@ class CourseOut(BaseModel):
     id: int
     name: str
     credit: Decimal
-    teacher_id: int
+    teacherId: int

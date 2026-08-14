@@ -28,7 +28,7 @@ def create_course(db: Session, data: CourseCreate):
     course = Course(
         name=data.name,
         credit=data.credit,
-        teacher_id=data.teacher_id,
+        teacher_id=data.teacherId,
     )
 
     db.add(course)
@@ -119,11 +119,11 @@ def get_course_detail(db: Session, course_id: int):
             c.id,
             c.name,
             c.credit,
-            c.teacher_id,
+            c.teacherId,
             t.name AS teacher_name
         FROM course c
         LEFT JOIN teacher t
-            ON c.teacher_id = t.id
+            ON c.teacherId = t.id
         WHERE c.id = :course_id
     """)
 
