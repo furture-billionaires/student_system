@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.common.exception import register_exception_handlers
 from app.common.response import ok
-from app.routers import auth, course
+from app.routers import auth, course, teacher
 
 
 app = FastAPI(title="学生管理系统 - 登录流程 Demo")
@@ -35,6 +35,7 @@ register_exception_handlers(app)
 # 3. 注册路由
 app.include_router(auth.router)
 app.include_router(course.router)
+app.include_router(teacher.router)
 
 
 # 4. 静态目录
