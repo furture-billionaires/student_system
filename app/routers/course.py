@@ -14,13 +14,15 @@ router = APIRouter(
 )
 
 
+# =========================
+# 查询所有课程
+# GET /courses
+# =========================
 @router.get("")
 def list_courses(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """查詢所有課程"""
-
     courses = course_service.list_courses(db)
 
     data = [
@@ -36,14 +38,16 @@ def list_courses(
     return ok(data)
 
 
+# =========================
+# 查询单个课程
+# GET /courses/1
+# =========================
 @router.get("/{course_id}")
 def get_course(
     course_id: int,
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """查詢單一課程"""
-
     course = course_service.get_course(db, course_id)
 
     return ok({
@@ -54,14 +58,52 @@ def get_course(
     })
 
 
+# =========================
+# 课程详情
+# GET /courses/1/detail
+# =========================
+@router.get("/{course_id}/detail")
+def get_course_detail(
+    course_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
+    data = course_service.get_course_detail(
+        db,
+        course_id
+    )
+
+    return ok(data)
+
+
+# =========================
+# 课程统计
+# GET /courses/1/statistics
+# =========================
+@router.get("/{course_id}/statistics")
+def get_course_statistics(
+    course_id: int,
+    db: Session = Depends(get_db),
+    user=Depends(get_current_user)
+):
+    data = course_service.get_course_statistics(
+        db,
+        course_id
+    )
+
+    return ok(data)
+
+
+# =========================
+# 新增课程
+# POST /courses
+# =========================
 @router.post("")
 def create_course(
     body: CourseCreate,
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """新增課程"""
-
     course = course_service.create_course(db, body)
 
     return ok({
@@ -72,6 +114,10 @@ def create_course(
     })
 
 
+# =========================
+# 修改课程
+# PUT /courses/1
+# =========================
 @router.put("/{course_id}")
 def update_course(
     course_id: int,
@@ -79,8 +125,6 @@ def update_course(
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """修改課程"""
-
     course = course_service.update_course(
         db,
         course_id,
@@ -95,14 +139,16 @@ def update_course(
     })
 
 
+# =========================
+# 删除课程
+# DELETE /courses/1
+# =========================
 @router.delete("/{course_id}")
 def delete_course(
     course_id: int,
     db: Session = Depends(get_db),
     user=Depends(get_current_user)
 ):
-    """刪除課程"""
-
     course_service.delete_course(db, course_id)
 
     return ok(None)

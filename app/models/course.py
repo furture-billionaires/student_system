@@ -31,3 +31,4 @@ class Course(Base):
         BigInteger,
         nullable=False
     )
+
