@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from app.common.exception import register_exception_handlers
 from app.common.response import ok
-from app.routers import auth
+from app.routers import auth,clazz
 
 app = FastAPI(title="学生管理系统 - 登录流程 Demo")
 
@@ -29,6 +29,7 @@ register_exception_handlers(app)
 
 # 3. 注册路由（后续每个模块一个 router，在这里追加 include_router 即可）
 app.include_router(auth.router)
+app.include_router(clazz.router)
 
 # 4. 静态目录：头像等上传文件通过 /uploads/xxx 访问
 os.makedirs("uploads", exist_ok=True)
